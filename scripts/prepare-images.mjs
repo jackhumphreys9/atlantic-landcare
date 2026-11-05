@@ -56,6 +56,12 @@ const INSET = 10;
  */
 const OVERRIDES = {
   logo: { maxEdge: 640 },
+  /**
+   * Full-bleed hero background, not a gallery slot — needs more headroom than
+   * MAX_EDGE. The source is only 1179x1569 already, so this is a no-op cap
+   * that just stops it being squeezed down to the 1000px gallery size.
+   */
+  hero: { maxEdge: 1600 },
 };
 
 const sips = (args) => run("sips", args);

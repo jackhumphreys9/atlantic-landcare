@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { site } from "@/site.config";
 import { SocialLinks, GoogleMark } from "@/components/SocialLinks";
 
@@ -27,16 +28,15 @@ function GoogleRatingBadge() {
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-bark-900">
-      {/*
-       * Placeholder backdrop. Drop a wide photo at /public/hero.jpg and swap this
-       * div for a <next/image fill> — the overlay and text below already assume a
-       * dark background, so nothing else needs to change.
-       */}
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,var(--color-leaf-600),transparent_60%),radial-gradient(ellipse_at_75%_80%,var(--color-bark-700),transparent_55%)]"
+      <Image
+        src="/hero.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
       />
-      <div aria-hidden className="absolute inset-0 bg-bark-900/40" />
+      <div aria-hidden className="absolute inset-0 bg-bark-900/60" />
 
       <div className="relative mx-auto max-w-6xl px-5 py-28 sm:py-36">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
