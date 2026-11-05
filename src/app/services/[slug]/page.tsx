@@ -165,7 +165,10 @@ export default async function ServicePage(
                 {review.quote}
               </blockquote>
               <figcaption className="mt-5 text-sm font-medium text-bark-900">
-                Recommended on Facebook · {review.date}
+                {review.source === "google"
+                  ? `${review.name} · Google review`
+                  : "Recommended on Facebook"}{" "}
+                · {review.date}
               </figcaption>
             </figure>
           )}

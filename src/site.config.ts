@@ -45,7 +45,7 @@ export const site = {
   // through here too.
   tagline: "Stumps gone. Property cleared.",
   description:
-    "Owner-operated landscaping and property care — stump grinding, brush clearing, cleanups, and more. You deal with James from the first walkthrough to the last job done.",
+    "Owner operated stump grinding and landscape design—property maintenance and brush clearing. You'll work with James from the initial walkthrough to the final cleanup.",
 
   owner: {
     name: "James Yates",
@@ -72,6 +72,7 @@ export const site = {
     "West Ocean City, MD",
     "Bishopville, MD",
     "Snow Hill, MD",
+    "Salisbury, MD",
     "Selbyville, DE",
     "Millsboro, DE",
     "Ocean View, DE",
@@ -83,6 +84,18 @@ export const site = {
     facebookReviews:
       "https://www.facebook.com/AtlanticLandcareLLC/reviews/?id=61589348813099&sk=reviews",
     instagram: "https://www.instagram.com/atlanticlandcare",
+    /** Google Business Profile reviews link, used by the hero badge and reviews button. */
+    googleReviews: "https://share.google/HRpPkF1LLI7lVYiRc",
+  },
+
+  /**
+   * Shown as a trust badge in the hero so the rating is visible without
+   * scrolling. Update both numbers by hand when the profile picks up new
+   * reviews — nothing here pulls live from Google.
+   */
+  googleRating: {
+    score: 5.0,
+    count: 4,
   },
 
   /**
@@ -164,10 +177,12 @@ export const services: Service[] = [
       "Planning the space before anything goes in the ground — beds, borders, and how it will read once everything fills in.",
     icon: "design",
     process: [
-      "Walk the property together — sun, drainage, what's already growing, and how the space actually gets used.",
-      "Sketch out beds, borders, and layout before anything goes in the ground.",
-      "Install in phases where that makes sense, rather than forcing it into one visit.",
-      "Check back in after a season so beds can be adjusted once everything has filled in.",
+      "Initial Consultation & Walkthrough – Work directly with James to discuss your vision, goals, budget, and the needs of your property.",
+      "Custom Design & Planning – Develop a personalized landscape plan tailored to your property, style, and long-term goals.",
+      "Plant & Material Selection – Choose the right plants, trees, shrubs, and materials to complement your home and thrive in the local environment.",
+      "Detailed Project Proposal – Receive a clear breakdown of the recommended work, materials, and project costs before work begins.",
+      "Professional Installation – We handle the installation, from bed preparation and planting to mulch, stone, and other landscape features.",
+      "Final Cleanup & Walkthrough – James stays involved from the initial consultation through the final cleanup, ensuring your property looks its best and the finished project meets your expectations.",
     ],
   },
   {
@@ -283,14 +298,21 @@ export const gallery: GalleryItem[] = [
 ];
 
 /**
- * Facebook recommendations, transcribed from the review screenshots.
+ * Facebook recommendations and Google reviews.
  *
- * Names are intentionally omitted — the site shows only that each one is a
- * Facebook recommendation. Nothing here should identify the reviewer.
+ * Facebook names are intentionally omitted — Facebook recommendations show
+ * only that each one came from the page, nothing identifying the reviewer.
+ * Google reviews are public under the reviewer's name as shown on the
+ * profile, so first + last name is used as given there.
  */
 export type Testimonial = {
   quote: string;
-  /** Date shown on the Facebook post. No year — Facebook omits it for the current year. */
+  source: "facebook" | "google";
+  /** Google only — first + last name as shown on the review. */
+  name?: string;
+  /** Google only — out of 5. Facebook recommendations don't carry a star rating. */
+  rating?: number;
+  /** Date shown on the original post. No year — both platforms omit it for the current year. */
   date: string;
   /** Exactly one may be featured; it renders full width above the others. */
   featured?: boolean;
@@ -306,20 +328,56 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "After the storm earlier this year, I had a down tree. Ocean Pines cleared the tree from the road, but I still had a stump to deal with. James stopped over twice as he was very willing to look for work and do the job. The first time he stopped over I still felt like I could do the stump and dirt by myself but by the second time, I realized that I needed to look for somebody else. He stopped over the second time and we agreed on the job. He gave me a very reasonable number and did all the work as agreed in a timely fashion. He exemplifies the exact working attitude that a young entrepreneur should have in contrast of the usual contractors in this area. I would highly recommend him as from start to finish was a seamless and painless transaction.",
-    date: "Jun 17",
+      "James removed some tree stumps for us. He is a pleasure to work with and did a fabulous job. He left our yard clean, raked and refreshed.",
+    source: "google",
+    name: "Phyllis Schilling",
+    rating: 5,
+    date: "Oct 8",
     featured: true,
+    services: ["Stump Grinding"],
+  },
+  {
+    quote: "Very professional. Service was completed exactly as discussed.",
+    source: "google",
+    name: "Shane Assalone",
+    rating: 5,
+    date: "Oct 7",
+  },
+  {
+    quote:
+      "James did a fantastic, professional job, and I would have no problem recommending him.",
+    source: "google",
+    name: "Brenda K Cook",
+    rating: 5,
+    date: "Sep 27",
+  },
+  {
+    quote:
+      "James has been helping us at our home this year, maintaining our landscape beds, pruning and general plant care. He is very responsive and lets you know when he will be at your property. He also is proactive with suggestions on services if he notices anything needing attention. I highly recommend him to help with your landscape maintenance.",
+    source: "google",
+    name: "Elizabeth Powell",
+    rating: 5,
+    date: "Sep 20",
+    services: ["Garden Bed Maintenance"],
+  },
+  {
+    quote:
+      "After the storm earlier this year, I had a down tree. Ocean Pines cleared the tree from the road, but I still had a stump to deal with. James stopped over twice as he was very willing to look for work and do the job. The first time he stopped over I still felt like I could do the stump and dirt by myself but by the second time, I realized that I needed to look for somebody else. He stopped over the second time and we agreed on the job. He gave me a very reasonable number and did all the work as agreed in a timely fashion. He exemplifies the exact working attitude that a young entrepreneur should have in contrast of the usual contractors in this area. I would highly recommend him as from start to finish was a seamless and painless transaction.",
+    source: "facebook",
+    date: "Jun 17",
     services: ["Stump Grinding", "Storm Debris Cleanup"],
   },
   {
     quote:
       "James ground down 30 stumps on my property on one of the hottest weekends of the summer. He is professional and does an outstanding job. I highly recommend him.",
+    source: "facebook",
     date: "Jul 19",
     services: ["Stump Grinding"],
   },
   {
     quote:
       "Excellent service, James was prompt, polite & a very hard worker, would recommend for any landscaping job!",
+    source: "facebook",
     date: "Jul 13",
   },
 ];

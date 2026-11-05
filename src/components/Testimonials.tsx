@@ -1,19 +1,54 @@
-import { site, testimonials } from "@/site.config";
-import { FacebookMark } from "@/components/SocialLinks";
+import { site, testimonials, type Testimonial } from "@/site.config";
+import { FacebookMark, GoogleMark } from "@/components/SocialLinks";
+
+function Stars({ rating }: { rating: number }) {
+  return (
+    <div className="flex items-center gap-0.5" aria-label={`${rating} out of 5 stars`}>
+      {Array.from({ length: 5 }, (_, i) => (
+        <svg
+          key={i}
+          aria-hidden
+          viewBox="0 0 20 20"
+          className={`h-4 w-4 ${i < rating ? "fill-sun-500" : "fill-sand-300"}`}
+        >
+          <path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6-4.4-4.1 6-.7Z" />
+        </svg>
+      ))}
+    </div>
+  );
+}
 
 /**
- * Attribution line. Reviewer names are deliberately not shown — only that the
- * recommendation came from Facebook. Nothing rendered here identifies anyone.
+ * Attribution line. Facebook recommendations show no name — only that the
+ * recommendation came from the page. Google reviews are public under the
+ * reviewer's name, so that's shown along with their star rating.
  */
-function Source({ date }: { date: string }) {
+function Source({ testimonial }: { testimonial: Testimonial }) {
+  const isGoogle = testimonial.source === "google";
   return (
-    <div className="flex items-center gap-2 text-sm">
-      <FacebookMark className="h-4 w-4 shrink-0" />
-      <span className="font-medium text-bark-900">Recommended on Facebook</span>
-      <span aria-hidden className="text-sand-300">
-        ·
-      </span>
-      <span className="text-bark-700">{date}</span>
+    <div className="flex flex-col gap-2">
+      {isGoogle && testimonial.rating && <Stars rating={testimonial.rating} />}
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        {isGoogle ? (
+          <>
+            <GoogleMark className="h-4 w-4 shrink-0" />
+            <span className="font-medium text-bark-900">{testimonial.name}</span>
+            <span aria-hidden className="text-sand-300">
+              ·
+            </span>
+            <span className="text-bark-700">Google review</span>
+          </>
+        ) : (
+          <>
+            <FacebookMark className="h-4 w-4 shrink-0" />
+            <span className="font-medium text-bark-900">Recommended on Facebook</span>
+          </>
+        )}
+        <span aria-hidden className="text-sand-300">
+          ·
+        </span>
+        <span className="text-bark-700">{testimonial.date}</span>
+      </div>
     </div>
   );
 }
@@ -37,7 +72,7 @@ export function Testimonials() {
           What neighbors say
         </h2>
         <p className="mt-3 max-w-xl text-bark-700">
-          Straight from the {site.name} Facebook page.
+          Straight from Google and the {site.name} Facebook page.
         </p>
 
         {featured && (
@@ -47,7 +82,7 @@ export function Testimonials() {
               {featured.quote}
             </blockquote>
             <figcaption className="mt-7 border-t border-sand-300 pt-5">
-              <Source date={featured.date} />
+              <Source testimonial={featured} />
             </figcaption>
           </figure>
         )}
@@ -55,7 +90,7 @@ export function Testimonials() {
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           {rest.map((testimonial) => (
             <figure
-              key={testimonial.date}
+              key={testimonial.quote}
               className="flex flex-col rounded-2xl bg-white p-8 shadow-sm"
             >
               <QuoteMark />
@@ -63,21 +98,32 @@ export function Testimonials() {
                 {testimonial.quote}
               </blockquote>
               <figcaption className="mt-6 border-t border-sand-300 pt-5">
-                <Source date={testimonial.date} />
+                <Source testimonial={testimonial} />
               </figcaption>
             </figure>
           ))}
         </div>
 
-        <a
-          href={site.social.facebookReviews}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-leaf-600 hover:underline"
-        >
-          <FacebookMark className="h-4 w-4" />
-          See all reviews on Facebook
-        </a>
+        <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+          <a
+            href={site.social.googleReviews}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-leaf-600 hover:underline"
+          >
+            <GoogleMark className="h-4 w-4" />
+            See all reviews on Google
+          </a>
+          <a
+            href={site.social.facebookReviews}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-leaf-600 hover:underline"
+          >
+            <FacebookMark className="h-4 w-4" />
+            See all reviews on Facebook
+          </a>
+        </div>
       </div>
     </section>
   );

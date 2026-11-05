@@ -1,5 +1,28 @@
 import { site } from "@/site.config";
-import { SocialLinks } from "@/components/SocialLinks";
+import { SocialLinks, GoogleMark } from "@/components/SocialLinks";
+
+function GoogleRatingBadge() {
+  return (
+    <a
+      href={site.social.googleReviews}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+    >
+      <GoogleMark className="h-4 w-4 shrink-0" />
+      <span className="flex items-center gap-1">
+        {Array.from({ length: 5 }, (_, i) => (
+          <svg key={i} aria-hidden viewBox="0 0 20 20" className="h-3.5 w-3.5 fill-sun-500">
+            <path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6-4.4-4.1 6-.7Z" />
+          </svg>
+        ))}
+      </span>
+      <span>
+        {site.googleRating.score.toFixed(1)} on Google ({site.googleRating.count} reviews)
+      </span>
+    </a>
+  );
+}
 
 export function Hero() {
   return (
@@ -30,7 +53,11 @@ export function Hero() {
           {site.description}
         </p>
 
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="mt-6">
+          <GoogleRatingBadge />
+        </div>
+
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a
             href="#contact"
             className="rounded-full bg-leaf-600 px-8 py-4 text-center text-base font-semibold text-white transition-colors hover:bg-leaf-500"
