@@ -38,7 +38,7 @@ export const site = {
    * purpose: with seven services now listed, leading with just two of them
    * undersold the rest.
    */
-  descriptor: "Landscaping & Property Care",
+  descriptor: "Stump Grinding & Landscaping",
   // TODO(Jack): still stump/cleanup-specific — flagged, not changed, since
   // it's the big hero headline rather than literally "the title." Worth
   // revisiting alongside descriptor if the broader framing should carry
@@ -186,68 +186,16 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "brush-clearing",
-    title: "Brush Clearing",
+    slug: "landscape-maintenance",
+    title: "Landscape Maintenance",
     description:
-      "Overgrown scrub, briars, and volunteer growth cut back to open, usable ground.",
-    icon: "brush",
-    process: [
-      "Walk the property and mark what stays — trees and shrubs worth keeping — versus what comes out.",
-      "Cut back scrub, briars, and volunteer growth by hand and with power equipment.",
-      "Haul everything off site rather than leaving it in piles.",
-      "Rake and grade the cleared ground so it's usable right away.",
-    ],
-  },
-  {
-    slug: "storm-debris-cleanup",
-    title: "Storm Debris Cleanup",
-    description:
-      "Downed limbs and leftover trunks cleared after a storm — including the stump the road crew leaves behind.",
-    icon: "storm",
-    process: [
-      "Check the site first for anything hazardous — hung-up limbs, a leaning tree — before cutting anything.",
-      "Cut downed limbs and brush down to manageable pieces and haul them off.",
-      "Grind out any stump a tree or road crew left behind, in the same visit if you'd like it done together.",
-      "Leave the yard graded and walkable, not just picked up.",
-    ],
-  },
-  {
-    slug: "fall-cleanup",
-    title: "Fall Cleanup",
-    description:
-      "Leaves cleared, spent growth cut back, and beds put to bed before winter sets in.",
-    icon: "leaves",
-    process: [
-      "Clear leaves from the lawn and out of beds.",
-      "Cut back spent annuals and perennials.",
-      "Edge beds and refresh mulch heading into winter.",
-      "Haul everything off — nothing left curbside in piles.",
-    ],
-  },
-  {
-    slug: "garden-bed-maintenance",
-    title: "Garden Bed Maintenance",
-    description:
-      "Beds edged, weeded, and re-mulched so the lines stay sharp through the season instead of bleeding into the lawn.",
+      "Beds, lawn edges, and seasonal cleanup kept up on a recurring visit, so the property stays sharp year-round instead of catching up twice a year.",
     icon: "beds",
     process: [
-      "Weed beds and cut a clean edge against the lawn.",
-      "Top off mulch where it's thinned out.",
-      "Light pruning and deadheading as needed.",
-      "Set up a recurring visit so it never gets away from you again.",
-    ],
-  },
-  {
-    slug: "power-washing",
-    title: "Power Washing",
-    description:
-      "Siding, decks, patios, and walkways washed back toward their original color.",
-    icon: "wash",
-    process: [
-      "Check the surface first — siding, deck wood versus composite, pavers — and pick the right pressure for it.",
-      "Pre-treat any heavy mildew or algae buildup.",
-      "Wash top-down on siding, or section by section on decks, patios, and walkways.",
-      "Rinse and walk the surface to check for anything missed.",
+      "Walk the property to agree on what's included and how often — a one-time cleanup or a recurring visit.",
+      "Weed and edge beds, top off mulch, and handle light pruning and deadheading.",
+      "Clear leaves and cut back spent growth as the seasons turn.",
+      "Haul everything off site — nothing left curbside in piles.",
     ],
   },
 ];
@@ -358,7 +306,7 @@ export const testimonials: Testimonial[] = [
     name: "Elizabeth Powell",
     rating: 5,
     date: "Sep 20",
-    services: ["Garden Bed Maintenance"],
+    services: ["Landscape Maintenance"],
   },
   {
     quote:
@@ -423,14 +371,13 @@ export const testimonials: Testimonial[] = [
     name: "Nicholas Roberts",
     rating: 5,
     date: "Nov 5",
-    services: ["Storm Debris Cleanup"],
   },
   {
     quote:
       "After the storm earlier this year, I had a down tree. Ocean Pines cleared the tree from the road, but I still had a stump to deal with. James stopped over twice as he was very willing to look for work and do the job. The first time he stopped over I still felt like I could do the stump and dirt by myself but by the second time, I realized that I needed to look for somebody else. He stopped over the second time and we agreed on the job. He gave me a very reasonable number and did all the work as agreed in a timely fashion. He exemplifies the exact working attitude that a young entrepreneur should have in contrast of the usual contractors in this area. I would highly recommend him as from start to finish was a seamless and painless transaction.",
     source: "facebook",
     date: "Jun 17",
-    services: ["Stump Grinding", "Storm Debris Cleanup"],
+    services: ["Stump Grinding"],
   },
   {
     quote:
