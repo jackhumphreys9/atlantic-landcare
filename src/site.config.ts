@@ -95,7 +95,7 @@ export const site = {
    */
   googleRating: {
     score: 5.0,
-    count: 4,
+    count: 13,
   },
 
   /**
@@ -359,6 +359,71 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     date: "Sep 20",
     services: ["Garden Bed Maintenance"],
+  },
+  {
+    quote:
+      "Professional, personable, knowledgeable, creative, prompt, very reasonable price - I can't give enough praise to James. I'm more than happy with my entire experience with him and won't even consider another landscaper for the future.",
+    source: "google",
+    name: "Donna Williams",
+    rating: 5,
+    date: "Oct 22",
+  },
+  {
+    quote: "Very professional, honest, and prompt. I'm a repeat customer. Strongly recommend.",
+    source: "google",
+    name: "Alfred Rayne",
+    rating: 5,
+    date: "Oct 29",
+  },
+  {
+    quote: "James did a great job at a very reasonable price! Highly recommended",
+    source: "google",
+    name: "c knight",
+    rating: 5,
+    date: "Oct 29",
+  },
+  {
+    quote:
+      "James did a great job removing 2 tree stumps. Such an improvement! I appreciate all the work he put into it! Highly recommended.",
+    source: "google",
+    name: "Pat Smith",
+    rating: 5,
+    date: "Nov 4",
+    services: ["Stump Grinding"],
+  },
+  {
+    quote:
+      "James did a great job! On-time for the estimate and job scheduling. Clean worksite, cleanup and provided a very competitive quote for future work. I highly recommend.",
+    source: "google",
+    name: "stan williams",
+    rating: 5,
+    date: "Nov 3",
+  },
+  {
+    quote:
+      "Highly recommend James! He is professional, reliable, and always does an amazing job. You can tell he truly takes pride in his work!",
+    source: "google",
+    name: "Alyssa G",
+    rating: 5,
+    date: "Nov 2",
+  },
+  {
+    quote:
+      "James did a great job removing this huge stump in our front yard. He completely removed the stump & mulch, leveled things out, and put down soil, seed & hay. Looks great, I highly recommend Atlantic Landcare.",
+    source: "google",
+    name: "Ryan G",
+    rating: 5,
+    date: "Nov 2",
+    services: ["Stump Grinding"],
+  },
+  {
+    quote:
+      "James ensured that he would be able to take care of the complex yard problems we were facing after the storm, sure enough the yard is now back up to standard and the kids can go out and play. I would recommend Atlantic to anyone who wants reliable service.",
+    source: "google",
+    name: "Nicholas Roberts",
+    rating: 5,
+    date: "Nov 5",
+    services: ["Storm Debris Cleanup"],
   },
   {
     quote:
