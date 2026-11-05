@@ -17,6 +17,27 @@ const nextConfig: NextConfig = {
      */
     unoptimized: true,
   },
+
+  /**
+   * The services list was trimmed from 7 down to 3 (see site.config.ts) —
+   * these 5 were already indexed by Google, so send both search engines and
+   * anyone with an old link straight to the page that now covers that work,
+   * instead of a 404.
+   */
+  async redirects() {
+    const toLandscapeMaintenance = [
+      "brush-clearing",
+      "storm-debris-cleanup",
+      "fall-cleanup",
+      "garden-bed-maintenance",
+      "power-washing",
+    ];
+    return toLandscapeMaintenance.map((slug) => ({
+      source: `/services/${slug}`,
+      destination: "/services/landscape-maintenance",
+      permanent: true,
+    }));
+  },
 };
 
 export default nextConfig;
