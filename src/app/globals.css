@@ -57,6 +57,15 @@
     height: 1px;
     overflow: hidden;
   }
+
+  /* Scrollable but no visible scrollbar — used by the autoscrolling review strip. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
