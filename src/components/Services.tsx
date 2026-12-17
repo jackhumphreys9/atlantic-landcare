@@ -11,12 +11,8 @@ export function Services() {
     <section id="services" className="bg-sand-100 py-24">
       <div className="mx-auto max-w-6xl px-5">
         <h2 className="font-display text-3xl font-bold text-bark-900 sm:text-4xl">
-          What we do
+          Services
         </h2>
-        <p className="mt-3 max-w-2xl text-bark-700">
-          From the first design conversation to the last plant in the ground, one
-          team plans and builds your landscape.
-        </p>
 
         <Link
           href={`/services/${featured.slug}`}

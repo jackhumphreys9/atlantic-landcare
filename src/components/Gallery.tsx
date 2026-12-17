@@ -78,9 +78,6 @@ export function Gallery() {
         <h2 className="font-display text-3xl font-bold text-bark-900 sm:text-4xl">
           Before &amp; after
         </h2>
-        <p className="mt-3 max-w-xl text-bark-700">
-          Real jobs on real properties. No stock photos.
-        </p>
 
         <div className="mt-14 grid gap-12 md:grid-cols-2">
           {gallery.map((item) => (

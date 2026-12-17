@@ -22,10 +22,10 @@ export const site = {
    * full project installs; maintenance and stump grinding are still offered
    * but are no longer the headline.
    */
-  descriptor: "Landscape Design & Installation",
+  descriptor: "Landscape Design Services & Stump Grinding",
   tagline: "Your property, our priority",
   description:
-    "Owner-operated landscape design and installation for new builds and renovations — from the first consultation and project plan through the final walkthrough.",
+    "Owner-operated landscape design services and stump grinding for residential and commercial properties",
 
   owner: {
     name: "James Yates",
@@ -220,7 +220,7 @@ export const gallery: GalleryItem[] = [
   {
     title: "Overgrown corner to finished bed",
     caption:
-      "Scrub and volunteer growth cleared out, then replanted, edged in brick, and finished in black mulch.",
+      "An overgrown corner transformed into a beautiful, functional garden bed.",
     before: "/before-1.jpg",
     after: "/after-1.jpg",
   },
