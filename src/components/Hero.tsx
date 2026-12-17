@@ -46,8 +46,13 @@ export function Hero() {
           <span aria-hidden className="hidden h-4 w-px bg-white/25 sm:block" />
           <SocialLinks className="flex items-center gap-4" iconClassName="h-6 w-6" />
         </div>
-        <h1 className="mt-6 max-w-4xl font-display text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-7xl">
-          {site.tagline}
+        {/* One line per comma-separated phrase: "Your property," / "our priority". */}
+        <h1 className="mt-6 max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-[3.375rem]">
+          {site.tagline.split(/(?<=,)\s+/).map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-sand-100 sm:text-xl">
           {site.description}
