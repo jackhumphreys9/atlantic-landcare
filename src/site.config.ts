@@ -30,7 +30,7 @@ export const site = {
   owner: {
     name: "James Yates",
     // Shown beside the headshot in the About section.
-    bio: "Whether it's a new build, a renovation, or a  bed, he's the one who walks the property with you, plans the work, and sees it through to the finished install.",
+    bio: "Whether it's a new build, a renovation, or a new plant bed, he's the one who walks the property with you, plans the work, and sees it through to the finished install.",
   },
 
   phone: "(302) 581-9172",
