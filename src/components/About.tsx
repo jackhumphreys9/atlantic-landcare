@@ -17,11 +17,8 @@ export function About() {
         </div>
 
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-leaf-600">
-            Who you&apos;re hiring
-          </p>
-          <h2 className="mt-4 font-display text-3xl font-bold text-bark-900 sm:text-4xl">
-            Meet {site.owner.name.split(" ")[0]}
+          <h2 className="font-display text-3xl font-bold text-bark-900 sm:text-4xl">
+            Meet the Owner, {site.owner.name.split(" ")[0]}
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-bark-700">
             {site.owner.bio}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { MobileCallPopup } from "@/components/MobileCallPopup";
+import { QuotePopup } from "@/components/QuotePopup";
 import { MobileCtaBar } from "@/components/MobileCtaBar";
 import { services, site } from "@/site.config";
 import "./globals.css";
@@ -15,7 +15,7 @@ const body = Inter({
 const display = Fraunces({
   variable: "--font-display-heading",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -89,7 +89,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
-        <MobileCallPopup />
+        <QuotePopup />
         <MobileCtaBar />
       </body>
     </html>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { contactSchema } from "@/lib/contact-schema";
 import { inquiryTypes, site } from "@/site.config";
 
@@ -9,10 +9,20 @@ type Status = "idle" | "submitting" | "sent" | "error";
 const fieldClass =
   "w-full rounded-lg border border-sand-300 bg-white px-4 py-3 text-bark-900 outline-none transition-colors placeholder:text-bark-700/40 focus:border-leaf-600 focus:ring-2 focus:ring-leaf-600/20";
 
-export function ContactForm() {
+const cardClass = "rounded-2xl border border-sand-300 bg-white p-8 shadow-sm";
+
+/**
+ * `className` replaces the default card styling — the quote popup passes its
+ * own so the form doesn't render as a card nested inside the modal's card.
+ */
+export function ContactForm({ className = cardClass }: { className?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
+  // The form renders twice on the homepage (quote popup + contact section),
+  // so field ids are scoped per instance to keep each label tied to its input.
+  const uid = useId();
+  const fieldId = (name: string) => `${uid}-${name}`;
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -98,12 +108,12 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-sand-300 bg-white p-8 shadow-sm"
+      className={className}
     >
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Name" name="name" error={errors.name}>
+        <Field label="Name" htmlFor={fieldId("name")} error={errors.name}>
           <input
-            id="name"
+            id={fieldId("name")}
             name="name"
             autoComplete="name"
             placeholder="Jane Smith"
@@ -111,9 +121,9 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field label="Email" name="email" error={errors.email}>
+        <Field label="Email" htmlFor={fieldId("email")} error={errors.email}>
           <input
-            id="email"
+            id={fieldId("email")}
             name="email"
             type="email"
             autoComplete="email"
@@ -122,9 +132,9 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field label="Phone" name="phone" optional error={errors.phone}>
+        <Field label="Phone" htmlFor={fieldId("phone")} optional error={errors.phone}>
           <input
-            id="phone"
+            id={fieldId("phone")}
             name="phone"
             type="tel"
             autoComplete="tel"
@@ -133,8 +143,8 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field label="What do you need?" name="inquiry" optional>
-          <select id="inquiry" name="inquiry" defaultValue="" className={fieldClass}>
+        <Field label="What do you need?" htmlFor={fieldId("inquiry")} optional>
+          <select id={fieldId("inquiry")} name="inquiry" defaultValue="" className={fieldClass}>
             <option value="">Select one…</option>
             {inquiryTypes.map((type) => (
               <option key={type} value={type}>
@@ -145,9 +155,9 @@ export function ContactForm() {
         </Field>
 
         <div className="sm:col-span-2">
-          <Field label="Tell us about the project" name="message" error={errors.message}>
+          <Field label="Tell us about the project" htmlFor={fieldId("message")} error={errors.message}>
             <textarea
-              id="message"
+              id={fieldId("message")}
               name="message"
               rows={5}
               placeholder="Roughly how big is the space, what are you hoping to change, and is there a timeline you're working toward?"
@@ -159,8 +169,8 @@ export function ContactForm() {
 
       {/* Bot trap — hidden from real users. See .honeypot in globals.css. */}
       <div className="honeypot" aria-hidden>
-        <label htmlFor="company">Company</label>
-        <input id="company" name="company" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={fieldId("company")}>Company</label>
+        <input id={fieldId("company")} name="company" tabIndex={-1} autoComplete="off" />
       </div>
 
       {formError && (
@@ -186,13 +196,13 @@ export function ContactForm() {
 
 function Field({
   label,
-  name,
+  htmlFor,
   error,
   optional,
   children,
 }: {
   label: string;
-  name: string;
+  htmlFor: string;
   error?: string;
   optional?: boolean;
   children: React.ReactNode;
@@ -200,7 +210,7 @@ function Field({
   return (
     <div>
       <label
-        htmlFor={name}
+        htmlFor={htmlFor}
         className="mb-1.5 block text-sm font-medium text-bark-900"
       >
         {label}

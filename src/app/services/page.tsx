@@ -31,7 +31,7 @@ export default function ServicesPage() {
 
       <section className="py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-8 sm:grid-cols-2">
             {services.map((service) => (
               <Link
                 key={service.slug}

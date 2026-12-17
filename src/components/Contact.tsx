@@ -10,7 +10,9 @@ export function Contact() {
             Get a free quote
           </h2>
           <p className="mt-4 leading-relaxed text-bark-700">
-            Tell us what you're dealing with, and we will come out to give you a quote. No charge for the visit and no pressure after it
+            Tell us about your property or project, and we&apos;ll come out to
+            walk it with you and give you a quote. No charge for the visit and no
+            pressure after it.
           </p>
 
           <dl className="mt-10 space-y-6 text-sm">

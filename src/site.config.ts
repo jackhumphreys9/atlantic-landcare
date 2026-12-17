@@ -6,21 +6,6 @@
  * component.
  */
 
-export type Video = {
-  title: string;
-  caption?: string;
-  /**
-   * Vertical sources — YouTube Shorts, phone footage — get a 9:16 frame at a
-   * constrained width instead of the default 16:9.
-   */
-  vertical?: boolean;
-  /**
-   * Poster image shown before play. Optional for YouTube, where it defaults to
-   * the video's own thumbnail; required for mp4, which has none.
-   */
-  poster?: string;
-} & ({ kind: "youtube"; id: string } | { kind: "mp4"; src: string; poster: string });
-
 export const site = {
   /**
    * Canonical origin, used for link previews, robots.txt, and the sitemap.
@@ -32,20 +17,20 @@ export const site = {
   name: "Atlantic Landcare",
   legalName: "Atlantic Landcare LLC",
   /**
-   * Used in <title>, the header's small subtitle, the hero eyebrow, and the
-   * generated social-share image — everywhere the site's "title" actually
-   * shows up. Broadened from "Stump Grinding & Property Cleanups" on
-   * purpose: with seven services now listed, leading with just two of them
-   * undersold the rest.
+   * Used in <title>, the hero eyebrow, and the generated social-share image —
+   * everywhere the site's "title" actually shows up. Leads with design and
+   * full project installs; maintenance and stump grinding are still offered
+   * but are no longer the headline.
    */
-  descriptor: "Stump Grinding & Landscaping",
-  // TODO(Jack): still stump/cleanup-specific — flagged, not changed, since
-  // it's the big hero headline rather than literally "the title." Worth
-  // revisiting alongside descriptor if the broader framing should carry
-  // through here too.
-  tagline: "PropertStumps gone. y cleared.",
+  descriptor: "Landscape Design & Installation",
+  tagline: "Your property, our priority",
   description:
-    "Owner operated landscape design property maintenance and brush clearing.",
+    "Owner-operated landscape design and installation for new builds and renovations — from the first consultation and project plan through the final walkthrough.",
+
+  owner: {
+    name: "James Yates",
+    // Shown beside the headshot in the About section.
+    bio: "Whether it's a new build, a renovation, or a  bed, he's the one who walks the property with you, plans the work, and sees it through to the finished install.",
   },
 
   phone: "(302) 581-9172",
@@ -90,7 +75,7 @@ export const site = {
    */
   googleRating: {
     score: 5.0,
-    count: 13,
+    count: 21,
   },
 
   /**
@@ -139,31 +124,19 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "stump-grinding",
-    title: "Stump Grinding",
+    slug: "design-build-projects",
+    title: "Design & Build Projects",
     description:
-      "Stumps ground below grade so you can plant, sod, or build over the top. One stump in a tight side yard or thirty across a lot.",
-    icon: "stump",
+      "Building a house or renovating a property? We handle the whole landscape: design consultation, project planning, and installation, start to finish.",
+    icon: "plan",
     process: [
-      "Walk the site to check stump size, root flare, and anything nearby that needs working around — fences, septic, utility lines.",
-      "Grind the stump and major surface roots down below grade with a compact, track-mounted grinder — the kind that fits through a gate, not a full-size truck-mounted rig.",
-      "Backfill the hole with the ground-up wood where that works for you, or haul it off if you'd rather have it gone entirely.",
-      "Rake the area level and walk the site together before leaving.",
+      "Design Consultation – Walk the property together to talk through how you want to use the space, your style, your budget, and what the site itself calls for.",
+      "Landscape Design – A plan for the full property: beds, plantings, trees, hardscape, and how it all ties back to the house.",
+      "Project Planning – A clear scope, materials list, and cost breakdown, sequenced around your build or renovation schedule so the landscape goes in at the right point.",
+      "Site Preparation – Clearing, stump removal, grading, and bed prep, so the ground is ready before anything gets planted.",
+      "Installation – Planting, mulch, stone, edging, and other landscape features, built out to the plan.",
+      "Final Walkthrough – Walk the finished property together, with care guidance and the option of ongoing maintenance to keep it looking the way it did on day one.",
     ],
-    /**
-     * Optional, service-specific explainer shown on this service's own page
-     * only — a first piece of the "common misconceptions" content Jack wants
-     * to build out further. Addresses a real quoting confusion: stump size
-     * (and so price) is measured root flare to root flare — the widest point
-     * where the trunk meets the ground — not trunk width, which reads much
-     * smaller and undersells what's actually in the ground.
-     */
-    quotingNote: {
-      image: "/root-flare-measurement.jpg",
-      heading: "How we measure for a quote",
-      caption:
-        "Root flare to root flare — the widest point where the trunk meets the ground — not trunk width. Measuring the trunk instead of the flare is the most common reason a phone quote ends up off from what's actually in the ground.",
-    },
   },
   {
     slug: "landscape-design",
@@ -192,6 +165,33 @@ export const services: Service[] = [
       "Clear leaves and cut back spent growth as the seasons turn.",
       "Haul everything off site — nothing left curbside in piles.",
     ],
+  },
+  {
+    slug: "stump-grinding",
+    title: "Stump Grinding",
+    description:
+      "Stumps ground below grade so you can plant, sod, or build over the top. One stump in a tight side yard or thirty across a lot.",
+    icon: "stump",
+    process: [
+      "Walk the site to check stump size, root flare, and anything nearby that needs working around — fences, septic, utility lines.",
+      "Grind the stump and major surface roots down below grade with a compact, track-mounted grinder — the kind that fits through a gate, not a full-size truck-mounted rig.",
+      "Backfill the hole with the ground-up wood where that works for you, or haul it off if you'd rather have it gone entirely.",
+      "Rake the area level and walk the site together before leaving.",
+    ],
+    /**
+     * Optional, service-specific explainer shown on this service's own page
+     * only — a first piece of the "common misconceptions" content Jack wants
+     * to build out further. Addresses a real quoting confusion: stump size
+     * (and so price) is measured root flare to root flare — the widest point
+     * where the trunk meets the ground — not trunk width, which reads much
+     * smaller and undersells what's actually in the ground.
+     */
+    quotingNote: {
+      image: "/root-flare-measurement.jpg",
+      heading: "How we measure for a quote",
+      caption:
+        "Root flare to root flare — the widest point where the trunk meets the ground — not trunk width. Measuring the trunk instead of the flare is the most common reason a phone quote ends up off from what's actually in the ground.",
+    },
   },
 ];
 
@@ -386,33 +386,6 @@ export const testimonials: Testimonial[] = [
       "Excellent service, James was prompt, polite & a very hard worker, would recommend for any landscaping job!",
     source: "facebook",
     date: "Jul 13",
-  },
-];
-
-/**
- * Videos, hosted on YouTube so the files stay out of the repo. The section
- * hides itself entirely while this array is empty.
- *
- * Both of these are Shorts, so they're vertical. A Short embeds through the
- * ordinary /embed/<id> player — the only thing that changes is the frame shape.
- *
- * No `poster` set on purpose. YouTube crops a Short's thumbnail to 16:9, but
- * cropping that back to portrait lands on the middle of the original vertical
- * frame at close to full resolution, so it stays sharp and, unlike one of our
- * own photos, can't end up showing a different property than the video.
- */
-export const videos: Video[] = [
-  {
-    kind: "youtube",
-    id: "59cys31azag",
-    vertical: true,
-    title: "Yard cleanup, start to finish",
-  },
-  {
-    kind: "youtube",
-    id: "8UAL-Qmer3k",
-    vertical: true,
-    title: "Another cleanup, start to finish",
   },
 ];
 

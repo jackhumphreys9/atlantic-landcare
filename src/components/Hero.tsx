@@ -38,18 +38,18 @@ export function Hero() {
       />
       <div aria-hidden className="absolute inset-0 bg-bark-900/60" />
 
-      <div className="relative mx-auto max-w-6xl px-5 py-28 sm:py-36">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <div className="relative mx-auto flex max-w-6xl flex-col items-center px-5 py-28 text-center sm:py-36">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sun-500">
             {site.descriptor} · {site.serviceAreaSummary}
           </p>
           <span aria-hidden className="hidden h-4 w-px bg-white/25 sm:block" />
           <SocialLinks className="flex items-center gap-4" iconClassName="h-6 w-6" />
         </div>
-        <h1 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.1] text-white sm:text-6xl">
+        <h1 className="mt-6 max-w-4xl font-display text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-7xl">
           {site.tagline}
         </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-sand-100">
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-sand-100 sm:text-xl">
           {site.description}
         </p>
 
@@ -57,7 +57,7 @@ export function Hero() {
           <GoogleRatingBadge />
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center">
           <a
             href="#contact"
             className="rounded-full bg-leaf-600 px-8 py-4 text-center text-base font-semibold text-white transition-colors hover:bg-leaf-500"

@@ -4,6 +4,15 @@
  * index, and each service's own page — one set of paths, several renderers.
  */
 export const serviceIcons: Record<string, React.ReactNode> = {
+  // House over a site plan — design through installation.
+  plan: (
+    <>
+      <path d="M4 11 12 4l8 7" />
+      <path d="M6 9.5V20h12V9.5" />
+      <path d="M10 20v-5h4v5" />
+      <path d="M2 20h20" />
+    </>
+  ),
   stump: (
     <>
       <ellipse cx="12" cy="8" rx="5" ry="2.5" />
