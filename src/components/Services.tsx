@@ -9,10 +9,6 @@ export function Services() {
         <h2 className="font-display text-3xl font-bold text-bark-900 sm:text-4xl">
           What we do
         </h2>
-        <p className="mt-3 max-w-xl text-bark-700">
-          One stubborn stump or a whole lot grown over — same phone number either way.
-        </p>
-
         <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service) => (
             <Link

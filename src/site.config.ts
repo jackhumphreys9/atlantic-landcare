@@ -43,14 +43,9 @@ export const site = {
   // it's the big hero headline rather than literally "the title." Worth
   // revisiting alongside descriptor if the broader framing should carry
   // through here too.
-  tagline: "Stumps gone. Property cleared.",
+  tagline: "PropertStumps gone. y cleared.",
   description:
-    "Owner operated stump grinding and landscape design—property maintenance and brush clearing. You'll work with James from the initial walkthrough to the final cleanup.",
-
-  owner: {
-    name: "James Yates",
-    // Shown beside the headshot in the About section.
-    bio: "James runs Atlantic Landcare himself — he quotes the job, grinds the stumps, and cleans up the site. No crews to coordinate, no one to chase down for an answer, and the person who gave you the number is the person who shows up.",
+    "Owner operated landscape design property maintenance and brush clearing.",
   },
 
   phone: "(302) 581-9172",
